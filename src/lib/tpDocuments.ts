@@ -195,5 +195,29 @@ export const tpDocuments: TpDocument[] = [
 		title: 'TP pH de la Gartempe — calculs corrigés',
 		detail: 'Fiche PDF : corrigé des calculs de pH.',
 		href: '/documents-tp/TP_pH_Gartempe_Calc_corrige.pdf'
+	},
+	{
+		theme: 'Tableur',
+		classe: 'BTSA GEMEAU',
+		title: 'Macros en Python — LibreOffice Calc',
+		detail:
+			'Fiche PDF : écrire et lancer une macro Python dans LibreOffice Calc (filtre des communes / UDI).',
+		href: '/documents-tp/MacrosEnPython.pdf'
+	},
+	{
+		theme: 'Tableur',
+		classe: 'BTSA GEMEAU',
+		title: 'DIS_COM_UDI 2025 — fichier national (original)',
+		detail:
+			'Fichier source national communes / UDI (CSV). À ouvrir dans LibreOffice Calc pour le TP macro Python.',
+		href: '/documents-tp/DIS_COM_UDI_2025.txt'
+	},
+	{
+		theme: 'Tableur',
+		classe: 'BTSA GEMEAU',
+		title: 'DIS_COM_UDI 2025 — Creuse filtrée',
+		detail:
+			'Résultat attendu : 427 lignes Creuse (codes INSEE 23xxx). CSV prêt à comparer après exécution de la macro.',
+		href: '/documents-tp/DIS_COM_UDI_2025_Creuse.csv'
 	}
 ];
