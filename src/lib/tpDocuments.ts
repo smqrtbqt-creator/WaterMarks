@@ -24,6 +24,7 @@ export const themeOrder = [
 	'Eau et agriculture',
 	'rechercheV',
 	'table pivot / table dynamique',
+	'BI',
 	'Comptabilité',
 	'Tableur',
 	'CV',
@@ -36,6 +37,30 @@ const gemeauTheme: Record<string, string> = {
 };
 
 export const tpDocuments: TpDocument[] = [
+	{
+		theme: 'BI',
+		classe: 'BTSA GEMEAU',
+		title: 'Énoncé — tableau de bord BI',
+		detail:
+			'Analyse des NFU, des casses et du patrimoine des canalisations, puis construction d’une feuille Dashboard. Fiche PDF.',
+		href: '/documents-tp/enonceBTS_Gemaux.pdf'
+	},
+	{
+		theme: 'BI',
+		classe: 'BTSA GEMEAU',
+		title: 'Données brutes — mesures et canalisations',
+		detail:
+			'Classeur du sujet : relevés Naïades 2025 et 250 tronçons. Le réseau est un jeu pédagogique inspiré de la Creuse, pas le tracé officiel des canalisations.',
+		href: '/documents-tp/donneesbrutes.ods'
+	},
+	{
+		theme: 'BI',
+		classe: 'BTSA GEMEAU',
+		title: 'Correction — tableau de bord BI',
+		detail:
+			'Classeur corrigé : analyses NFU, indicateurs, tableaux croisés des canalisations et feuille DashBoard.',
+		href: '/documents-tp/exportnaiades.ods'
+	},
 	{
 		theme: 'Fiabilité de l’information',
 		classe: 'Seconde SAPAT',
