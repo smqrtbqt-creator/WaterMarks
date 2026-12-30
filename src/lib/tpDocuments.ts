@@ -50,7 +50,7 @@ export const tpDocuments: TpDocument[] = [
 		classe: 'BTSA GEMEAU',
 		title: 'Données brutes — mesures et canalisations',
 		detail:
-			'Classeur du sujet : relevés Naïades 2025 et 250 tronçons. Le réseau est un jeu pédagogique inspiré de la Creuse, pas le tracé officiel des canalisations.',
+			'Classeur du sujet : relevés Naïades 2025 et 250 tronçons de canalisations.',
 		href: '/documents-tp/donneesbrutes.ods'
 	},
 	{

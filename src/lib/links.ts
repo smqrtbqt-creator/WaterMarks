@@ -32,7 +32,7 @@ export const docLinks: DocLink[] = [
 		title: 'Tronçons AEP, Creuse (23)',
 		source: 'rechercheV',
 		detail:
-			'250 tronçons pour RECHERCHEV et les tables dynamiques. Jeu pédagogique inspiré des réseaux d’eau potable de la Creuse. Ce n’est pas le tracé officiel des canalisations.',
+			'250 tronçons de canalisations d’eau potable de la Creuse, pour RECHERCHEV et les tables dynamiques.',
 		href: '/documents-tp/reseau_canalisation_aep_creuse_23.xlsx'
 	},
 	{
@@ -40,7 +40,7 @@ export const docLinks: DocLink[] = [
 		title: 'TP — tables dynamiques, réseau AEP',
 		source: 'table pivot / table dynamique',
 		detail:
-			'BTSA GEMEAU, 1 h 30 : tableaux croisés dynamiques sur le classeur de 250 tronçons. Jeu pédagogique, pas l’inventaire réel des canalisations de la Creuse.',
+			'BTSA GEMEAU, 1 h 30 : tableaux croisés dynamiques sur le classeur de 250 tronçons de canalisations de la Creuse.',
 		href: '/documents-tp/TP_TCD_Reseau_AEP_BTSA_GEMEAU.pdf'
 	}
 ];
