@@ -27,6 +27,7 @@ export const themeOrder = [
 	'BI',
 	'Comptabilité',
 	'Tableur',
+	'Python',
 	'CV',
 	'Fiabilité de l’information'
 ];
@@ -37,6 +38,14 @@ const gemeauTheme: Record<string, string> = {
 };
 
 export const tpDocuments: TpDocument[] = [
+	{
+		theme: 'Python',
+		classe: '1re STAV',
+		title: 'Leçon 1 — Prise en main de Python',
+		detail:
+			'Installation de Python, premières commandes, variables, booléens, conditions, types et boucles. Fiche PDF.',
+		href: '/documents-tp/lecon1_python_1re_stav.pdf'
+	},
 	{
 		theme: 'BI',
 		classe: '1re STAV · BTSA GEMEAU',
