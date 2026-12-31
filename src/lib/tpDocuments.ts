@@ -39,7 +39,7 @@ const gemeauTheme: Record<string, string> = {
 export const tpDocuments: TpDocument[] = [
 	{
 		theme: 'BI',
-		classe: 'BTSA GEMEAU',
+		classe: '1re STAV · BTSA GEMEAU',
 		title: 'Énoncé — tableau de bord BI',
 		detail:
 			'Analyse des NFU, des casses et du patrimoine des canalisations, puis construction d’une feuille Dashboard. Fiche PDF.',
@@ -47,7 +47,7 @@ export const tpDocuments: TpDocument[] = [
 	},
 	{
 		theme: 'BI',
-		classe: 'BTSA GEMEAU',
+		classe: '1re STAV · BTSA GEMEAU',
 		title: 'Données brutes — mesures et canalisations',
 		detail:
 			'Classeur du sujet : relevés Naïades 2025 et 250 tronçons de canalisations.',
@@ -55,7 +55,7 @@ export const tpDocuments: TpDocument[] = [
 	},
 	{
 		theme: 'BI',
-		classe: 'BTSA GEMEAU',
+		classe: '1re STAV · BTSA GEMEAU',
 		title: 'Correction — tableau de bord BI',
 		detail:
 			'Classeur corrigé : analyses NFU, indicateurs, tableaux croisés des canalisations et feuille DashBoard.',
