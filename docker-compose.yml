@@ -7,6 +7,9 @@ services:
       HOST: 0.0.0.0
       PORT: 3000
       NODE_ENV: production
+      BODY_SIZE_LIMIT: "15728640"
+    volumes:
+      - cgea-sujets:/app/data/sujets-cgea
     restart: unless-stopped
     healthcheck:
       test:
@@ -20,3 +23,6 @@ services:
       timeout: 5s
       retries: 3
       start_period: 15s
+
+volumes:
+  cgea-sujets:

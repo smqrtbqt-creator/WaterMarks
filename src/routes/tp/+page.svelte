@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { base } from '$app/paths';
 	import ProjectSwitch from '$lib/components/ProjectSwitch.svelte';
 	import TpCatalog from '$lib/components/TpCatalog.svelte';
 </script>
@@ -15,5 +16,6 @@
 			<ProjectSwitch current="tp" />
 		</div>
 	</header>
+	<p class="lede"><a href="{base}/tp/devoirs">Récupérer les devoirs</a></p>
 	<TpCatalog />
 </div>

@@ -5,6 +5,7 @@
 
 	const links = [
 		{ id: 'tp', href: `${base}/tp`, label: 'TP' },
+		{ id: 'cgea', href: `${base}/cgea`, label: '1re CGEA' },
 		{ id: 'modules', href: `${base}/modules`, label: 'Modules' },
 		{ id: 'gemeau', href: `${base}/gemeau`, label: 'BTSA GEMEAU' },
 		{ id: 'home', href: `${base}/`, label: 'Rivière Blanche' },
