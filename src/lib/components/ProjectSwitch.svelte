@@ -5,7 +5,12 @@
 
 	const links = [
 		{ id: 'tp', href: `${base}/tp`, label: 'TP' },
+		{ id: 'stav', href: `${base}/stav`, label: '1re STAV' },
+		{ id: 'cce', href: `${base}/cce`, label: 'Seconde CCE' },
 		{ id: 'cgea', href: `${base}/cgea`, label: '1re CGEA' },
+		{ id: 'sapat', href: `${base}/sapat`, label: 'SAPAT' },
+		{ id: 'btsa', href: `${base}/btsa`, label: 'Dépôt GEMEAU' },
+		{ id: 'aqua', href: `${base}/aqua`, label: 'Aqua' },
 		{ id: 'modules', href: `${base}/modules`, label: 'Modules' },
 		{ id: 'gemeau', href: `${base}/gemeau`, label: 'BTSA GEMEAU' },
 		{ id: 'home', href: `${base}/`, label: 'Rivière Blanche' },

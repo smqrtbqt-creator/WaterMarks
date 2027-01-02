@@ -1,5 +1,6 @@
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
+import { devoirsFilieres, type FiliereId } from '$lib/devoirsFilieres';
 
 export const CGEA_MAX_BYTES = 15 * 1024 * 1024;
 
@@ -14,16 +15,30 @@ export type CgeaSujet = {
 	octets: number;
 };
 
+export type SujetDepose = CgeaSujet & {
+	filiere: FiliereId;
+};
+
 type IndexFile = {
 	sujets: CgeaSujet[];
 };
 
-export function sujetsDir(): string {
-	return process.env.CGEA_SUJETS_DIR ?? join(process.cwd(), 'data', 'sujets-cgea');
+const DIRS: Record<FiliereId, { env: string; folder: string }> = {
+	stav: { env: 'STAV_SUJETS_DIR', folder: 'sujets-stav' },
+	cce: { env: 'CCE_SUJETS_DIR', folder: 'sujets-cce' },
+	cgea: { env: 'CGEA_SUJETS_DIR', folder: 'sujets-cgea' },
+	sapat: { env: 'SAPAT_SUJETS_DIR', folder: 'sujets-sapat' },
+	btsa: { env: 'BTSA_SUJETS_DIR', folder: 'sujets-btsa' },
+	aqua: { env: 'AQUA_SUJETS_DIR', folder: 'sujets-aqua' }
+};
+
+export function sujetsDir(filiere: FiliereId): string {
+	const spec = DIRS[filiere];
+	return process.env[spec.env] ?? join(process.cwd(), 'data', spec.folder);
 }
 
-function indexPath(): string {
-	return join(sujetsDir(), 'index.json');
+function indexPath(filiere: FiliereId): string {
+	return join(sujetsDir(filiere), 'index.json');
 }
 
 export function extensionOf(filename: string): string {
@@ -39,9 +54,9 @@ export function cleanText(value: string, max: number): string {
 	return value.replace(/\s+/g, ' ').trim().slice(0, max);
 }
 
-export async function listSujets(): Promise<CgeaSujet[]> {
+export async function listSujets(filiere: FiliereId): Promise<CgeaSujet[]> {
 	try {
-		const raw = await readFile(indexPath(), 'utf8');
+		const raw = await readFile(indexPath(filiere), 'utf8');
 		const parsed = JSON.parse(raw) as IndexFile;
 		return Array.isArray(parsed.sujets) ? parsed.sujets : [];
 	} catch {
@@ -49,13 +64,26 @@ export async function listSujets(): Promise<CgeaSujet[]> {
 	}
 }
 
-export async function saveSujet(input: {
-	eleve: string;
-	titre: string;
-	fichier: string;
-	bytes: Uint8Array;
-}): Promise<CgeaSujet> {
-	const dir = sujetsDir();
+export async function listTousSujets(): Promise<SujetDepose[]> {
+	const groupes = await Promise.all(
+		devoirsFilieres.map(async (filiere) => {
+			const sujets = await listSujets(filiere.id);
+			return sujets.map((sujet) => ({ ...sujet, filiere: filiere.id }));
+		})
+	);
+	return groupes.flat().sort((a, b) => b.deposeLe.localeCompare(a.deposeLe));
+}
+
+export async function saveSujet(
+	filiere: FiliereId,
+	input: {
+		eleve: string;
+		titre: string;
+		fichier: string;
+		bytes: Uint8Array;
+	}
+): Promise<CgeaSujet> {
+	const dir = sujetsDir(filiere);
 	await mkdir(dir, { recursive: true });
 	const id = crypto.randomUUID();
 	const stored = `${id}${extensionOf(input.fichier)}`;
@@ -68,22 +96,25 @@ export async function saveSujet(input: {
 		deposeLe: new Date().toISOString(),
 		octets: input.bytes.byteLength
 	};
-	const sujets = await listSujets();
+	const sujets = await listSujets(filiere);
 	sujets.unshift(sujet);
-	await writeFile(indexPath(), JSON.stringify({ sujets }, null, '\t'));
+	await writeFile(indexPath(filiere), JSON.stringify({ sujets }, null, '\t'));
 	return sujet;
 }
 
-export async function readSujetFile(id: string): Promise<{ sujet: CgeaSujet; bytes: Buffer } | null> {
+export async function readSujetFile(id: string): Promise<{ sujet: SujetDepose; bytes: Buffer } | null> {
 	if (!/^[0-9a-f-]{36}$/i.test(id)) return null;
-	const sujet = (await listSujets()).find((item) => item.id === id);
-	if (!sujet) return null;
-	try {
-		const bytes = await readFile(join(sujetsDir(), `${sujet.id}${extensionOf(sujet.fichier)}`));
-		return { sujet, bytes };
-	} catch {
-		return null;
+	for (const filiere of devoirsFilieres) {
+		const sujet = (await listSujets(filiere.id)).find((item) => item.id === id);
+		if (!sujet) continue;
+		try {
+			const bytes = await readFile(join(sujetsDir(filiere.id), `${sujet.id}${extensionOf(sujet.fichier)}`));
+			return { sujet: { ...sujet, filiere: filiere.id }, bytes };
+		} catch {
+			return null;
+		}
 	}
+	return null;
 }
 
 export function contentType(filename: string): string {

@@ -2329,6 +2329,10 @@ dialog .primary {
 	color: var(--ok);
 }
 
+.cgea-list + .cgea-list {
+	margin-top: 1.6rem;
+}
+
 .cgea-list ul {
 	list-style: none;
 	margin: 0;

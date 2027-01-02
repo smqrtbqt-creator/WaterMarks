@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { base } from '$app/paths';
 	import ProjectSwitch from '$lib/components/ProjectSwitch.svelte';
+	import { devoirsFilieres } from '$lib/devoirsFilieres';
 	import type { ActionData, PageData } from './$types';
 
 	let { data, form }: { data: PageData; form: ActionData } = $props();
@@ -47,21 +48,24 @@
 		</form>
 	{:else}
 		<p class="lede">Devoirs déposés. Chaque fichier se télécharge séparément.</p>
-		<section class="cgea-list" aria-labelledby="devoirs-liste">
-			<h2 id="devoirs-liste">Fichiers</h2>
-			{#if data.sujets.length === 0}
-				<p class="lede">Aucun devoir déposé pour l’instant.</p>
-			{:else}
-				<ul>
-					{#each data.sujets as sujet (sujet.id)}
-						<li>
-							<p class="cgea-title">{sujet.titre}</p>
-							<p class="cgea-meta">{sujet.eleve} · {quand(sujet.deposeLe)} · {taille(sujet.octets)}</p>
-							<a href="{base}/tp/devoirs/fichier/{sujet.id}">{sujet.fichier}</a>
-						</li>
-					{/each}
-				</ul>
-			{/if}
-		</section>
+		{#each devoirsFilieres as filiere (filiere.id)}
+			{@const sujets = data.sujets.filter((sujet) => sujet.filiere === filiere.id)}
+			<section class="cgea-list" aria-labelledby="devoirs-{filiere.id}">
+				<h2 id="devoirs-{filiere.id}">{filiere.label}</h2>
+				{#if sujets.length === 0}
+					<p class="lede">Aucun devoir déposé pour l’instant.</p>
+				{:else}
+					<ul>
+						{#each sujets as sujet (sujet.id)}
+							<li>
+								<p class="cgea-title">{sujet.titre}</p>
+								<p class="cgea-meta">{sujet.eleve} · {quand(sujet.deposeLe)} · {taille(sujet.octets)}</p>
+								<a href="{base}/tp/devoirs/fichier/{sujet.id}">{sujet.fichier}</a>
+							</li>
+						{/each}
+					</ul>
+				{/if}
+			</section>
+		{/each}
 	{/if}
 </div>

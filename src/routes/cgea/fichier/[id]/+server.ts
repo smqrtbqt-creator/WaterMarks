@@ -6,7 +6,7 @@ import type { RequestHandler } from './$types';
 export const GET: RequestHandler = async ({ params, cookies }) => {
 	if (!devoirsOuverts(cookies)) throw error(403, 'Code requis');
 	const found = await readSujetFile(params.id);
-	if (!found) throw error(404, 'Sujet introuvable');
+	if (!found || found.sujet.filiere !== 'cgea') throw error(404, 'Sujet introuvable');
 	const filename = found.sujet.fichier.replace(/["\r\n]/g, '');
 	return new Response(found.bytes, {
 		headers: {

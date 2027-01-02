@@ -1,11 +1,11 @@
 import { fail } from '@sveltejs/kit';
-import { listSujets } from '$lib/server/cgeaSujets';
+import { listTousSujets } from '$lib/server/cgeaSujets';
 import { codeDevoirsValide, devoirsOuverts, ouvrirDevoirs } from '$lib/server/devoirsAcces';
 import type { Actions, PageServerLoad } from './$types';
 
 export const load: PageServerLoad = async ({ cookies }) => {
 	const ouvert = devoirsOuverts(cookies);
-	return { ouvert, sujets: ouvert ? await listSujets() : [] };
+	return { ouvert, sujets: ouvert ? await listTousSujets() : [] };
 };
 
 export const actions: Actions = {

@@ -23,6 +23,7 @@
 
 	<p class="lede">
 		Progression de la classe. Chaque ligne est une notion à travailler. Cette page ne fixe pas de seuil réglementaire.
+		<a href="{base}/btsa">Déposer un sujet</a>
 	</p>
 
 	{#each gemeauParts as part (part.id)}

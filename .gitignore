@@ -8,3 +8,8 @@ build
 .env.*
 !.env.example
 data/sujets-cgea/
+data/sujets-stav/
+data/sujets-cce/
+data/sujets-sapat/
+data/sujets-btsa/
+data/sujets-aqua/

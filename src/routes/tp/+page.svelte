@@ -16,6 +16,15 @@
 			<ProjectSwitch current="tp" />
 		</div>
 	</header>
-	<p class="lede"><a href="{base}/tp/devoirs">Récupérer les devoirs</a></p>
+	<p class="lede">
+		Dépôt des sujets :
+		<a href="{base}/stav">1re STAV</a>,
+		<a href="{base}/cce">Seconde CCE</a>,
+		<a href="{base}/cgea">1re CGEA</a>,
+		<a href="{base}/sapat">SAPAT</a>,
+		<a href="{base}/btsa">BTSA GEMEAU</a>,
+		<a href="{base}/aqua">Aqua</a>.
+		<a href="{base}/tp/devoirs">Récupérer les devoirs</a>
+	</p>
 	<TpCatalog />
 </div>

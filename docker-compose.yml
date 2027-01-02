@@ -10,6 +10,11 @@ services:
       BODY_SIZE_LIMIT: "15728640"
     volumes:
       - cgea-sujets:/app/data/sujets-cgea
+      - stav-sujets:/app/data/sujets-stav
+      - cce-sujets:/app/data/sujets-cce
+      - sapat-sujets:/app/data/sujets-sapat
+      - btsa-sujets:/app/data/sujets-btsa
+      - aqua-sujets:/app/data/sujets-aqua
     restart: unless-stopped
     healthcheck:
       test:
@@ -26,3 +31,8 @@ services:
 
 volumes:
   cgea-sujets:
+  stav-sujets:
+  cce-sujets:
+  sapat-sujets:
+  btsa-sujets:
+  aqua-sujets:
