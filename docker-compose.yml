@@ -15,6 +15,7 @@ services:
       - sapat-sujets:/app/data/sujets-sapat
       - btsa-sujets:/app/data/sujets-btsa
       - aqua-sujets:/app/data/sujets-aqua
+      - examen-sujets:/app/data/sujets-examen
     restart: unless-stopped
     healthcheck:
       test:
@@ -36,3 +37,4 @@ volumes:
   sapat-sujets:
   btsa-sujets:
   aqua-sujets:
+  examen-sujets:

@@ -24,6 +24,7 @@
 		<a href="{base}/sapat">SAPAT</a>,
 		<a href="{base}/btsa">BTSA GEMEAU</a>,
 		<a href="{base}/aqua">Aqua</a>.
+		<a href="{base}/tp/examen">Examen</a>.
 		<a href="{base}/tp/devoirs">Récupérer les devoirs</a>
 	</p>
 	<TpCatalog />

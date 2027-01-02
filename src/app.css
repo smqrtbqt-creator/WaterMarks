@@ -2301,7 +2301,8 @@ dialog .primary {
 	color: var(--muted);
 }
 
-.cgea-form input {
+.cgea-form input,
+.cgea-form select {
 	width: 100%;
 	padding: 0.55rem 0.7rem;
 	border: 1px solid var(--line);
@@ -2355,4 +2356,34 @@ dialog .primary {
 
 .cgea-list a {
 	color: var(--accent);
+}
+
+.examen-admin {
+	margin-top: 2rem;
+}
+
+.examen-etat {
+	margin: 0.45rem 0 0;
+	font-weight: 600;
+	color: var(--muted);
+}
+
+.examen-etat.actif {
+	color: var(--ok);
+}
+
+.examen-actions {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 0.75rem;
+	margin: 0.7rem 0 0;
+}
+
+.examen-actions .ghost {
+	cursor: pointer;
+}
+
+.examen-actions form {
+	margin: 0;
 }
